@@ -18,10 +18,11 @@ jobs:
 
       - name: Print OpenOrbis BGFT headers
         run: |
-          sed -n '1,260p' "$OO_PS4_TOOLCHAIN/include/orbis/Bgft.h"
-          sed -n '1,320p' "$OO_PS4_TOOLCHAIN/include/orbis/_types/bgft.h"
-          sed -n '1,180p' "$OO_PS4_TOOLCHAIN/include/orbis/UserService.h"
-          sed -n '1,180p' "$OO_PS4_TOOLCHAIN/include/orbis/AppInstUtil.h"
+          find "$OO_PS4_TOOLCHAIN/include" -type f \( -iname '*bgft*' -o -iname '*user*service*' -o -iname '*appinstutil*' \) -print
+          grep -R -n -E 'sceUserServiceGetForegroundUser|sceAppInstUtilInitialize|sceAppInstUtilTerminate|sceBgftServiceIntInit|RegisterTask|DownloadGetProgress|SceBgft|SCE_BGFT' "$OO_PS4_TOOLCHAIN/include/orbis" || true
+          sed -n '1,220p' "$OO_PS4_TOOLCHAIN/include/orbis/UserService.h"
+          sed -n '1,220p' "$OO_PS4_TOOLCHAIN/include/orbis/AppInstUtil.h"
+          sed -n '1,220p' "$OO_PS4_TOOLCHAIN/include/orbis/Bgft.h"
 
       - name: Build BGFT_Phase1_Test.pkg
         run: make
