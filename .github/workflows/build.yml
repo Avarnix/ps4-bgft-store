@@ -1,0 +1,25 @@
+name: Build PS4 BGFT Phase 1 PKG
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: openorbisofficial/toolchain:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build BGFT_Phase1_Test.pkg
+        run: make
+
+      - name: Upload PKG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BGFT_Phase1_Test
+          path: BGFT_Phase1_Test.pkg
